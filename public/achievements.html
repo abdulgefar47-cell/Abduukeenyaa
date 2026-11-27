@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Achievements — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>Achievements</h1>
+    <div class="grid-3 mt-4" id="list"></div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const items = await api('/api/achievements');
+    document.getElementById('list').innerHTML = items.length ? items.map(a => `
+      <div class="card">
+        ${a.image_url ? `<img src="${escapeHTML(a.image_url)}" style="border-radius:10px;margin-bottom:12px"/>` : ''}
+        <h3>${escapeHTML(a.title)}</h3>
+        <p>${escapeHTML(a.description || '')}</p>
+        ${a.achieved_on ? `<div class="meta"><span class="badge">${escapeHTML(a.achieved_on)}</span></div>` : ''}
+      </div>`).join('') : '<p class="muted">Achievements coming soon.</p>';
+  })();
+</script>
+</body></html>

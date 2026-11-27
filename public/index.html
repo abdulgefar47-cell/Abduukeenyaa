@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AbduuKeenyaa — Abdulgefar Mohammedhussein</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <div class="tagline" id="tagline">Building Ideas. Exploring Technology. Creating Digital Solutions.</div>
+          <h1 id="site-name">AbduuKeenyaa</h1>
+          <p class="muted" id="welcome">Welcome to my personal digital space.</p>
+          <p id="intro" style="margin-top:12px">I am Abdulgefar, an Ethiopian student, technology enthusiast, and independent digital project developer passionate about software engineering, education, healthcare, and innovation.</p>
+          <div class="hero-actions">
+            <a href="/projects.html" class="btn btn-primary">Explore My Projects</a>
+            <a href="/about.html" class="btn btn-ghost">About Me</a>
+            <a href="/contact.html" class="btn btn-ghost">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-photo" id="hero-photo">
+          <div class="placeholder">AM</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <p class="lead">Initiatives I'm actively building or exploring.</p>
+        <div class="grid-3" id="featured-projects"><p class="muted">Loading projects...</p></div>
+        <div class="mt-6"><a href="/projects.html" class="btn btn-ghost">View All Projects →</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Technology Interests</h2>
+        <p class="lead">Areas I am learning, exploring, and building in.</p>
+        <div class="grid-3" id="skills-preview"><p class="muted">Loading skills...</p></div>
+        <div class="mt-6"><a href="/skills.html" class="btn btn-ghost">All Skills →</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Latest Articles</h2>
+        <p class="lead">Notes from my learning journey.</p>
+        <div class="blog-list" id="latest-posts"><p class="muted">Loading articles...</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container text-center">
+        <h2>Let's Build Something</h2>
+        <p class="lead" style="margin-left:auto;margin-right:auto">Open to collaboration, ideas, and conversations about technology, education, and healthcare.</p>
+        <a href="/contact.html" class="btn btn-primary">Contact Me</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    (async () => {
+      try {
+        const s = await api('/api/settings');
+        if(s.tagline) document.getElementById('tagline').textContent = s.tagline;
+        if(s.site_name) document.getElementById('site-name').textContent = s.site_name;
+        if(s.hero_welcome) document.getElementById('welcome').textContent = s.hero_welcome;
+        if(s.hero_intro) document.getElementById('intro').textContent = s.hero_intro;
+
+        const heroPhoto = document.getElementById('hero-photo');
+        if (s.profile_image && s.profile_image.trim() !== '') {
+          const fit = s.profile_image_fit || 'cover';
+          const pos = s.profile_image_position || 'center 25%';
+          heroPhoto.innerHTML = `<img src="${escapeHTML(s.profile_image)}" alt="Abdulgefar" style="object-fit:${fit};object-position:${pos}"/>`;
+        }
+      } catch (e) { console.error('Settings failed', e); }
+
+      try {
+        const projects = await api('/api/projects?featured=1');
+        document.getElementById('featured-projects').innerHTML = projects.length ? projects.map(p => `
+          <a href="/project.html?slug=${encodeURIComponent(p.slug)}" class="card">
+            <h3>${escapeHTML(p.name)}</h3>
+            <p>${escapeHTML(p.tagline || '')}</p>
+            <div class="meta">${statusBadge(p.status)}<span class="badge">Progress ${p.progress}%</span></div>
+          </a>`).join('') : '<p class="muted">Projects coming soon.</p>';
+      } catch (e) { document.getElementById('featured-projects').innerHTML = '<p class="muted">Could not load projects.</p>'; }
+
+      try {
+        const skills = await api('/api/skills');
+        document.getElementById('skills-preview').innerHTML = skills.slice(0, 6).map(s => `
+          <div class="card">
+            <h3>${escapeHTML(s.name)}</h3>
+            <div class="muted" style="font-size:0.85rem">${escapeHTML(s.category)}</div>
+            <div class="skill-bar mt-2"><span style="width:${(s.level/5)*100}%"></span></div>
+          </div>`).join('') || '<p class="muted">Skills coming soon.</p>';
+      } catch (e) { document.getElementById('skills-preview').innerHTML = '<p class="muted">Could not load skills.</p>'; }
+
+      try {
+        const posts = await api('/api/posts?limit=3');
+        document.getElementById('latest-posts').innerHTML = posts.items.length ? posts.items.map(p => `
+          <a href="/article.html?slug=${encodeURIComponent(p.slug)}" class="blog-item">
+            <div class="thumb">${p.cover_url ? `<img src="${escapeHTML(p.cover_url)}" alt=""/>` : ''}</div>
+            <div class="body">
+              <h3>${escapeHTML(p.title)}</h3>
+              <p class="excerpt">${escapeHTML(p.excerpt || '')}</p>
+              <div class="muted" style="font-size:0.8rem">
+                ${p.category_name ? escapeHTML(p.category_name) + ' · ' : ''}${new Date(p.published_at).toLocaleDateString()}
+              </div>
+            </div>
+          </a>`).join('') : '<p class="muted">No articles yet.</p>';
+      } catch (e) { document.getElementById('latest-posts').innerHTML = '<p class="muted">Could not load articles.</p>'; }
+    })();
+  </script>
+</body>
+</html>

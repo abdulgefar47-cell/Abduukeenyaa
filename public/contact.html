@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Contact — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>Contact</h1>
+    <p class="lead">Reach out for collaboration, questions, or project inquiries.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Direct Channels</h3>
+        <div class="mt-2" id="channels"></div>
+      </div>
+      <div class="card" style="grid-column: span 2">
+        <h3>Send a Message</h3>
+        <form class="form mt-2" id="form">
+          <div class="row">
+            <div><label>Name *</label><input name="name" required maxlength="200"/></div>
+            <div><label>Email *</label><input name="email" type="email" required maxlength="200"/></div>
+          </div>
+          <div class="row">
+            <div><label>Phone</label><input name="phone" maxlength="60"/></div>
+            <div><label>Type</label>
+              <select name="type">
+                <option value="contact">General message</option>
+                <option value="collab">Collaboration / project inquiry</option>
+              </select>
+            </div>
+          </div>
+          <div><label>Subject</label><input name="subject" maxlength="200"/></div>
+          <div><label>Message *</label><textarea name="message" required maxlength="5000"></textarea></div>
+          <div id="msg"></div>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const s = await api('/api/settings');
+    document.getElementById('channels').innerHTML = `
+      ${s.email ? `<p>📧 <a href="mailto:${escapeHTML(s.email)}">${escapeHTML(s.email)}</a></p>` : ''}
+      ${s.phone ? `<p>📞 <a href="tel:${escapeHTML(s.phone)}">${escapeHTML(s.phone)}</a></p>` : ''}
+      ${s.telegram ? `<p>💬 <a href="${escapeHTML(s.telegram)}" target="_blank" rel="noopener">Telegram Channel</a></p>` : ''}
+      ${s.location ? `<p>📍 ${escapeHTML(s.location)}</p>` : ''}
+    `;
+  })();
+  document.getElementById('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const box = document.getElementById('msg');
+    box.innerHTML = '';
+    try {
+      await api('/api/contact', { method: 'POST', body: JSON.stringify(body) });
+      box.innerHTML = '<div class="alert ok">Message sent. Thank you!</div>';
+      e.target.reset();
+    } catch (err) {
+      box.innerHTML = `<div class="alert err">${escapeHTML(err.message)}</div>`;
+    }
+  });
+</script>
+</body></html>

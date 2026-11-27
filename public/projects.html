@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Projects — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>My Projects</h1>
+    <p class="lead">Initiatives I am building, exploring, or planning.</p>
+    <div class="grid-3" id="list"></div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const projects = await api('/api/projects');
+    document.getElementById('list').innerHTML = projects.map(p => `
+      <a href="/project.html?slug=${encodeURIComponent(p.slug)}" class="card">
+        ${p.cover_url ? `<img src="${escapeHTML(p.cover_url)}" alt="" style="border-radius:10px;margin-bottom:14px;aspect-ratio:16/9;object-fit:cover"/>` : ''}
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>${escapeHTML(p.tagline || '')}</p>
+        <div class="meta">${statusBadge(p.status)}<span class="badge">${p.progress}% complete</span>${p.featured ? '<span class="badge">Featured</span>' : ''}</div>
+        <div class="progress"><span style="width:${p.progress}%"></span></div>
+      </a>`).join('') || '<p class="muted">No projects yet.</p>';
+  })();
+</script>
+</body></html>

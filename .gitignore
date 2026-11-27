@@ -1,0 +1,7 @@
+node_modules/
+data/
+uploads/
+.env
+.secret
+*.log
+cloudflared-linux-arm64

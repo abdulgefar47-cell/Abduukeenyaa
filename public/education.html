@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Education — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>Education</h1>
+    <p class="lead">My academic foundation and how it connects to technology.</p>
+    <div class="grid-3" id="list"></div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const items = await api('/api/education');
+    document.getElementById('list').innerHTML = items.map(e => `
+      <div class="card">
+        <h3>${escapeHTML(e.institution)}</h3>
+        <div class="muted">${escapeHTML(e.program || '')} · ${escapeHTML(e.level || '')}</div>
+        <p style="margin-top:12px">${escapeHTML(e.description || '')}</p>
+        <div class="meta"><span class="badge">${escapeHTML(e.start_year || '')}${e.end_year ? ' – ' + escapeHTML(e.end_year) : ''}</span></div>
+      </div>`).join('') || '<p class="muted">Coming soon.</p>';
+  })();
+</script>
+</body></html>

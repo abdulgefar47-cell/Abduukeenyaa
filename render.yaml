@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: abduukeenyaa
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

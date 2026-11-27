@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Project — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container" id="root"><p class="muted">Loading…</p></div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const slug = new URLSearchParams(location.search).get('slug');
+    if (!slug) { document.getElementById('root').innerHTML = '<p>Project not specified.</p>'; return; }
+    let p;
+    try { p = await api('/api/projects/' + encodeURIComponent(slug)); }
+    catch { document.getElementById('root').innerHTML = '<p>Project not found.</p>'; return; }
+    document.title = p.name + ' — AbduuKeenyaa';
+    const sections = [
+      ['Introduction', p.intro], ['Purpose & Objectives', p.purpose],
+      ['Problem It Solves', p.problem], ['Features & Functionality', p.features],
+      ['Technologies Used', p.technologies]
+    ];
+    const isAbdulTech = p.slug === 'abdultech' && p.live_url;
+    document.getElementById('root').innerHTML = `
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        ${p.logo_url ? `<img src="${escapeHTML(p.logo_url)}" style="width:64px;height:64px;border-radius:12px;object-fit:cover"/>` : ''}
+        <div>
+          <h1>${escapeHTML(p.name)}</h1>
+          <p class="muted">${escapeHTML(p.tagline || '')}</p>
+        </div>
+      </div>
+      <div class="mt-4" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        ${statusBadge(p.status)}
+        <span class="badge">Progress ${p.progress}%</span>
+        ${isAbdulTech ? `<a href="${escapeHTML(p.live_url)}" target="_blank" rel="noopener" class="btn btn-primary">OPEN ABDULTECH</a>` : (p.live_url ? `<a href="${escapeHTML(p.live_url)}" target="_blank" rel="noopener" class="btn btn-primary">Open Live App</a>` : '')}
+        ${p.github_url ? `<a href="${escapeHTML(p.github_url)}" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>` : ''}
+        ${p.telegram_url ? `<a href="${escapeHTML(p.telegram_url)}" target="_blank" rel="noopener" class="btn btn-ghost">Telegram</a>` : ''}
+      </div>
+      <div class="progress mt-2" style="max-width:400px"><span style="width:${p.progress}%"></span></div>
+
+      ${p.cover_url ? `<img src="${escapeHTML(p.cover_url)}" alt="" style="border-radius:14px;margin:32px 0;width:100%;max-width:900px"/>` : ''}
+
+      ${sections.filter(([, v]) => v).map(([t, v]) => `
+        <div class="card mt-4"><h3>${t}</h3><p style="white-space:pre-wrap;margin-top:8px">${escapeHTML(v)}</p></div>`).join('')}
+
+      ${p.media && p.media.length ? `
+        <div class="mt-6"><h3>Screenshots & Media</h3>
+          <div class="grid-3 mt-4">
+            ${p.media.map(m => m.type === 'video'
+              ? `<video controls src="${escapeHTML(m.url)}" style="width:100%;border-radius:10px"></video>`
+              : `<img src="${escapeHTML(m.url)}" alt="${escapeHTML(m.caption)}" style="border-radius:10px"/>`).join('')}
+          </div>
+        </div>` : ''}
+    `;
+  })();
+</script>
+</body></html>

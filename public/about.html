@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>About — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>About Me</h1>
+    <div class="card mt-4" style="max-width:820px">
+      <h2 style="margin-bottom:8px" id="name">Abdulgefar Mohammedhussein</h2>
+      <p class="muted">Ethiopia · Student · Independent digital project developer</p>
+      <p style="margin-top:20px;white-space:pre-wrap" id="bio"></p>
+    </div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const s = await api('/api/settings');
+    document.getElementById('name').textContent = s.founder_name || 'Abdulgefar Mohammedhussein';
+    document.getElementById('bio').textContent = s.about_bio || '';
+  })();
+</script>
+</body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Login — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section" style="display:flex;min-height:100vh;align-items:center;justify-content:center">
+  <div class="card" style="width:100%;max-width:420px">
+    <h1 style="font-size:1.6rem;margin-bottom:24px">Admin Login</h1>
+    <form class="form" id="form">
+      <div><label>Username</label><input name="username" required autofocus/></div>
+      <div><label>Password</label><input name="password" type="password" required/></div>
+      <div id="msg"></div>
+      <button class="btn btn-primary" type="submit">Sign In</button>
+    </form>
+  </div>
+</main>
+<script src="/js/main.js"></script>
+<script>
+  document.getElementById('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const box = document.getElementById('msg');
+    box.innerHTML = '';
+    try {
+      await api('/api/admin/login', { method: 'POST', body: JSON.stringify(body) });
+      location.href = '/admin/';
+    } catch (err) {
+      box.innerHTML = `<div class="alert err">${escapeHTML(err.message)}</div>`;
+    }
+  });
+</script>
+</body></html>

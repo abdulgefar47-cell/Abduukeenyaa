@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Blog — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>Blog &amp; Articles</h1>
+    <div class="form mt-4" style="max-width:560px">
+      <input id="search" placeholder="Search articles…"/>
+    </div>
+    <div class="mt-4" id="filters" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <div class="blog-list mt-6" id="list"></div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const cats = await api('/api/categories');
+    document.getElementById('filters').innerHTML = `<button class="btn btn-ghost" data-cat="">All</button>` +
+      cats.map(c => `<button class="btn btn-ghost" data-cat="${c.slug}">${escapeHTML(c.name)}</button>`).join('');
+
+    let category = '', q = '';
+    async function load() {
+      const params = new URLSearchParams();
+      if (category) params.set('category', category);
+      if (q) params.set('q', q);
+      const data = await api('/api/posts?' + params.toString());
+      document.getElementById('list').innerHTML = data.items.length ? data.items.map(p => `
+        <a href="/article.html?slug=${encodeURIComponent(p.slug)}" class="blog-item">
+          <div class="thumb">${p.cover_url ? `<img src="${escapeHTML(p.cover_url)}" alt=""/>` : ''}</div>
+          <div class="body">
+            <h3>${escapeHTML(p.title)}</h3>
+            <p class="excerpt">${escapeHTML(p.excerpt || '')}</p>
+            <div class="muted" style="font-size:0.8rem">
+              ${p.category_name ? escapeHTML(p.category_name) + ' · ' : ''}${new Date(p.published_at).toLocaleDateString()}
+            </div>
+          </div>
+        </a>`).join('') : '<p class="muted">No articles yet.</p>';
+    }
+    document.getElementById('filters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cat]'); if (!btn) return;
+      category = btn.dataset.cat; load();
+    });
+    document.getElementById('search').addEventListener('input', e => { q = e.target.value; load(); });
+    load();
+  })();
+</script>
+</body></html>

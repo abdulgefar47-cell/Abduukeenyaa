@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Gallery — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>Gallery</h1>
+    <div class="grid-3 mt-4" id="grid"></div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const items = await api('/api/gallery');
+    document.getElementById('grid').innerHTML = items.length ? items.map(m => `
+      <div class="card" style="padding:8px"><img src="${escapeHTML(m.url)}" alt="${escapeHTML(m.name || '')}" style="border-radius:8px"/></div>
+    `).join('') : '<p class="muted">No media yet.</p>';
+  })();
+</script>
+</body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Skills — AbduuKeenyaa</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head><body>
+<main class="section">
+  <div class="container">
+    <h1>Skills &amp; Interests</h1>
+    <p class="lead">An honest view of what I'm learning and building.</p>
+    <div id="skills"></div>
+  </div>
+</main>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+  (async () => {
+    const skills = await api('/api/skills');
+    const byCat = skills.reduce((a, s) => { (a[s.category] ||= []).push(s); return a; }, {});
+    const html = Object.entries(byCat).map(([cat, list]) => `
+      <div class="card mt-4">
+        <h3>${escapeHTML(cat)}</h3>
+        <div class="mt-4">
+          ${list.map(s => `
+            <div class="skill">
+              <div class="skill-head"><span>${escapeHTML(s.name)}</span><span class="muted">${s.level}/5</span></div>
+              <div class="skill-bar"><span style="width:${(s.level/5)*100}%"></span></div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('');
+    document.getElementById('skills').innerHTML = html || '<p class="muted">Skills coming soon.</p>';
+  })();
+</script>
+</body></html>
