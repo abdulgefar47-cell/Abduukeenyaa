@@ -111,6 +111,9 @@ const defaults = {
   seo_title: 'AbduuKeenyaa — Abdulgefar Mohammedhussein',
   seo_description: 'Personal digital home of Abdulgefar Mohammedhussein — software, education, healthcare, and innovation.',
   logo_url: '/assets/logo.svg',
+  profile_image: '',
+  profile_image_fit: 'cover',
+  profile_image_position: 'center 25%',
   favicon_url: '/assets/favicon.svg'
 };
 const insertSetting = db.prepare('INSERT OR IGNORE INTO settings (key,value) VALUES (?,?)');
