@@ -1,4 +1,4 @@
-const { createClient } = require('@libsql/client');
+const { createClient } = require('@tursodatabase/serverless/compat');
 const bcrypt = require('bcryptjs');
 
 const db = createClient({
