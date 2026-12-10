@@ -8,66 +8,66 @@
 </head>
 <body>
   <main>
-    <section class="hero universe-hero">
-      <canvas id="particle-canvas"></canvas>
-      <div class="container hero-inner" style="position: relative; z-index: 2;">
-        <div class="hero-text text-center" style="text-align: center; margin: 0 auto;">
-          <div class="tagline" style="animation-delay: 0.2s; color: #22d3ee; font-weight: 600; letter-spacing: 2px;">BEYOND ORDINARY IDEAS</div>
-          <h1 id="site-name" class="glowing-title">AbduuKeenyaa</h1>
-          <p class="muted" style="font-size: 1.2rem; margin-bottom: 10px;">One mind. Multiple worlds. Endless possibilities.</p>
-          
-          <div class="universe-portals">
-            <a href="/projects.html" class="portal-card">
-              <div class="portal-icon">💻</div>
-              <h3>Technology</h3>
-              <p>Software & Innovation</p>
-            </a>
-            <a href="/about.html" class="portal-card">
-              <div class="portal-icon">🩺</div>
-              <h3>Healthcare</h3>
-              <p>Pharmacy & Health Tech</p>
-            </a>
-            <a href="/journey.html" class="portal-card">
-              <div class="portal-icon">🎓</div>
-              <h3>Education</h3>
-              <p>EdTech & Learning</p>
-            </a>
+    <!-- PREMIUM HERO SECTION -->
+    <section class="premium-hero">
+      <div class="hero-glow"></div>
+      <div class="container" style="position: relative; z-index: 2;">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="pulse-dot"></span> Available for collaboration
           </div>
+          <h1 class="hero-title">
+            Building the future at the intersection of <span class="gradient-text">Health, Tech & Education.</span>
+          </h1>
+          <p class="hero-subtitle">
+            I am Abdulgefar Mohammedhussein. A Pharmacy student and independent developer creating digital solutions that matter.
+          </p>
+          <div class="hero-cta">
+            <a href="/projects.html" class="btn btn-primary" style="padding: 14px 28px; font-size: 1rem;">Explore My Universe</a>
+            <a href="/about.html" class="btn btn-glass" style="padding: 14px 28px; font-size: 1rem;">Read My Story</a>
+          </div>
+        </div>
+        
+        <!-- Bento Grid / Interactive Portals -->
+        <div class="bento-grid">
+          <a href="/projects.html" class="bento-card">
+            <div class="bento-icon">💻</div>
+            <h3>Technology</h3>
+            <p>Software Engineering & AI</p>
+          </a>
+          <a href="/about.html" class="bento-card">
+            <div class="bento-icon">🩺</div>
+            <h3>Healthcare</h3>
+            <p>Pharmacy & Digital Health</p>
+          </a>
+          <a href="/journey.html" class="bento-card">
+            <div class="bento-icon">🎓</div>
+            <h3>Education</h3>
+            <p>EdTech & Learning Platforms</p>
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- FEATURED PROJECTS -->
     <section class="section">
       <div class="container">
-        <h2>Featured Projects</h2>
-        <p class="lead">Initiatives I'm actively building or exploring.</p>
-        <div class="grid-3" id="featured-projects"><p class="muted">Loading projects...</p></div>
-        <div class="mt-6"><a href="/projects.html" class="btn btn-ghost">View All Projects →</a></div>
+        <div class="section-header">
+          <h2>Featured Work</h2>
+          <p class="lead">Initiatives I'm actively building or exploring.</p>
+        </div>
+        <div class="grid-3" id="featured-projects"><p class="muted">Loading...</p></div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- SKILLS & INTERESTS -->
+    <section class="section" style="background: rgba(255,255,255,0.02);">
       <div class="container">
-        <h2>Technology Interests</h2>
-        <p class="lead">Areas I am learning, exploring, and building in.</p>
-        <div class="grid-3" id="skills-preview"><p class="muted">Loading skills...</p></div>
-        <div class="mt-6"><a href="/skills.html" class="btn btn-ghost">All Skills →</a></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Latest Articles</h2>
-        <p class="lead">Notes from my learning journey.</p>
-        <div class="blog-list" id="latest-posts"><p class="muted">Loading articles...</p></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container text-center">
-        <h2>Let's Build Something</h2>
-        <p class="lead" style="margin-left:auto;margin-right:auto">Open to collaboration, ideas, and conversations about technology, education, and healthcare.</p>
-        <a href="/contact.html" class="btn btn-primary">Contact Me</a>
+        <div class="section-header">
+          <h2>Technology Stack</h2>
+          <p class="lead">The tools and concepts I use to build.</p>
+        </div>
+        <div class="grid-3" id="skills-preview"><p class="muted">Loading...</p></div>
       </div>
     </section>
   </main>
@@ -77,104 +77,31 @@
   <script>
     (async () => {
       try {
-        const s = await api('/api/settings');
-        if(s.site_name) document.getElementById('site-name').textContent = s.site_name;
-      } catch (e) { console.error('Settings failed', e); }
-
-      try {
         const projects = await api('/api/projects?featured=1');
         document.getElementById('featured-projects').innerHTML = projects.length ? projects.map(p => `
-          <a href="/project.html?slug=${encodeURIComponent(p.slug)}" class="card">
+          <a href="/project.html?slug=${encodeURIComponent(p.slug)}" class="premium-project-card">
+            <div class="card-top">
+              <span class="project-badge">${p.status}</span>
+            </div>
             <h3>${escapeHTML(p.name)}</h3>
             <p>${escapeHTML(p.tagline || '')}</p>
-            <div class="meta">${statusBadge(p.status)}<span class="badge">Progress ${p.progress}%</span></div>
+            <div class="card-bottom">
+              <span>Progress: ${p.progress}%</span>
+              <span class="arrow">→</span>
+            </div>
           </a>`).join('') : '<p class="muted">Projects coming soon.</p>';
-      } catch (e) { document.getElementById('featured-projects').innerHTML = '<p class="muted">Could not load projects.</p>'; }
+      } catch (e) { document.getElementById('featured-projects').innerHTML = '<p class="muted">Error loading projects.</p>'; }
 
       try {
         const skills = await api('/api/skills');
         document.getElementById('skills-preview').innerHTML = skills.slice(0, 6).map(s => `
-          <div class="card">
+          <div class="premium-skill-card">
             <h3>${escapeHTML(s.name)}</h3>
-            <div class="muted" style="font-size:0.85rem">${escapeHTML(s.category)}</div>
-            <div class="skill-bar mt-2"><span style="width:${(s.level/5)*100}%"></span></div>
+            <div class="muted" style="font-size:0.85rem; margin-bottom:12px;">${escapeHTML(s.category)}</div>
+            <div class="skill-bar"><span style="width:${(s.level/5)*100}%"></span></div>
           </div>`).join('') || '<p class="muted">Skills coming soon.</p>';
-      } catch (e) { document.getElementById('skills-preview').innerHTML = '<p class="muted">Could not load skills.</p>'; }
-
-      try {
-        const posts = await api('/api/posts?limit=3');
-        document.getElementById('latest-posts').innerHTML = posts.items.length ? posts.items.map(p => `
-          <a href="/article.html?slug=${encodeURIComponent(p.slug)}" class="blog-item">
-            <div class="thumb">${p.cover_url ? `<img src="${escapeHTML(p.cover_url)}" alt=""/>` : ''}</div>
-            <div class="body">
-              <h3>${escapeHTML(p.title)}</h3>
-              <p class="excerpt">${escapeHTML(p.excerpt || '')}</p>
-              <div class="muted" style="font-size:0.8rem">
-                ${p.category_name ? escapeHTML(p.category_name) + ' · ' : ''}${new Date(p.published_at).toLocaleDateString()}
-              </div>
-            </div>
-          </a>`).join('') : '<p class="muted">No articles yet.</p>';
-      } catch (e) { document.getElementById('latest-posts').innerHTML = '<p class="muted">Could not load articles.</p>'; }
+      } catch (e) { document.getElementById('skills-preview').innerHTML = '<p class="muted">Error loading skills.</p>'; }
     })();
-
-    const canvas = document.getElementById('particle-canvas');
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let particles = [];
-
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = canvas.parentElement.offsetHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.radius = Math.random() * 2 + 1;
-      }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.6)';
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < 70; i++) particles.push(new Particle());
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach(p => { p.update(); p.draw(); });
-      
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = 'rgba(34, 211, 238, ' + (1 - dist/120) + ')';
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(animate);
-    }
-    animate();
   </script>
 </body>
 </html>
