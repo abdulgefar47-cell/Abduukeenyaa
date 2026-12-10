@@ -3,71 +3,105 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>AbduuKeenyaa — Abdulgefar Mohammedhussein</title>
+  <title>AbduuKeenyaa | Developer & Digital Creator</title>
   <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Header injected by layout.js -->
+
   <main>
-    <!-- PREMIUM HERO SECTION -->
-    <section class="premium-hero">
-      <div class="hero-glow"></div>
-      <div class="container" style="position: relative; z-index: 2;">
-        <div class="hero-content">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-container">
+        
+        <!-- Left Side: Text & CTAs -->
+        <div class="hero-left">
           <div class="status-badge">
-            <span class="pulse-dot"></span> Available for collaboration
+            <span class="pulse-dot"></span> Available for Opportunities
           </div>
           <h1 class="hero-title">
-            Building the future at the intersection of <span class="gradient-text">Health, Tech & Education.</span>
+            <span class="gradient-text">AbduuKeenyaa</span><br/>
+            <span class="slogan">Beyond <span class="italic-gradient">Ordinary Ideas.</span></span>
           </h1>
-          <p class="hero-subtitle">
-            I am Abdulgefar Mohammedhussein. A Pharmacy student and independent developer creating digital solutions that matter.
+          <p class="hero-desc">
+            Exploring technology, coding, software development, and digital innovation. Building ideas into reality. 🚀
           </p>
-          <div class="hero-cta">
-            <a href="/projects.html" class="btn btn-primary" style="padding: 14px 28px; font-size: 1rem;">Explore My Universe</a>
-            <a href="/about.html" class="btn btn-glass" style="padding: 14px 28px; font-size: 1rem;">Read My Story</a>
+          
+          <div class="pill-group">
+            <span class="pill"><span class="icon">💻</span> Technology</span>
+            <span class="pill"><span class="icon">🩺</span> Healthcare</span>
+            <span class="pill"><span class="icon">🎓</span> Education</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="/projects.html" class="btn btn-primary">🚀 Explore My Work</a>
+            <a href="/about.html" class="btn btn-glass">👤 About Me</a>
           </div>
         </div>
+
+        <!-- Right Side: Portrait & Command Center -->
+        <div class="hero-right">
+          <div class="portrait-frame">
+            <div class="portrait-glow"></div>
+            <!-- Profile image will be loaded here via JS, falls back to silhouette -->
+            <div class="portrait-img" id="hero-portrait">
+              <div class="placeholder-avatar">AK</div>
+            </div>
+            <!-- Decorative rings -->
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+          </div>
+
+          <!-- Command Center Panel -->
+          <div class="command-center glass-panel">
+            <div class="cc-header">
+              <span class="cc-title">Command Center</span>
+              <span class="cc-status"><span class="pulse-dot"></span></span>
+            </div>
+            <ul class="cc-list">
+              <li><span>🗂</span> <span id="stat-projects">0</span> Major Projects</li>
+              <li><span>🛠</span> <span id="stat-tech">10+</span> Technologies</li>
+              <li><span>🎓</span> Pharmacy Student @ HU</li>
+              <li><span>🎯</span> Focus: Health-Tech</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Identity Strip -->
+      <div class="identity-strip">
+        <div class="container strip-inner">
+          <div class="strip-item"><span class="icon">🎓</span> B.Sc. Pharmacy (HU)</div>
+          <div class="strip-item"><span class="icon">💻</span> Developer & Innovator</div>
+          <div class="strip-item"><span class="icon">🌐</span> Open Source Contributor</div>
+          <div class="strip-item"><span class="icon">❤️</span> Health Tech Enthusiast</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge"><span class="icon">🗂</span> My Projects</div>
+          <h2>Turning Ideas Into <span class="gradient-text">Real Solutions</span></h2>
+          <p class="lead">Innovative projects in health, education and technology.</p>
+        </div>
         
-        <!-- Bento Grid / Interactive Portals -->
-        <div class="bento-grid">
-          <a href="/projects.html" class="bento-card">
-            <div class="bento-icon">💻</div>
-            <h3>Technology</h3>
-            <p>Software Engineering & AI</p>
-          </a>
-          <a href="/about.html" class="bento-card">
-            <div class="bento-icon">🩺</div>
-            <h3>Healthcare</h3>
-            <p>Pharmacy & Digital Health</p>
-          </a>
-          <a href="/journey.html" class="bento-card">
-            <div class="bento-icon">🎓</div>
-            <h3>Education</h3>
-            <p>EdTech & Learning Platforms</p>
-          </a>
+        <div class="grid-3" id="featured-projects">
+          <p class="muted">Loading projects...</p>
         </div>
-      </div>
-    </section>
-
-    <!-- FEATURED PROJECTS -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Featured Work</h2>
-          <p class="lead">Initiatives I'm actively building or exploring.</p>
+        
+        <div style="text-align: center; margin-top: 48px;">
+          <a href="/projects.html" class="btn btn-glass">View All Projects →</a>
         </div>
-        <div class="grid-3" id="featured-projects"><p class="muted">Loading...</p></div>
-      </div>
-    </section>
-
-    <!-- SKILLS & INTERESTS -->
-    <section class="section" style="background: rgba(255,255,255,0.02);">
-      <div class="container">
-        <div class="section-header">
-          <h2>Technology Stack</h2>
-          <p class="lead">The tools and concepts I use to build.</p>
-        </div>
-        <div class="grid-3" id="skills-preview"><p class="muted">Loading...</p></div>
       </div>
     </section>
   </main>
@@ -76,31 +110,60 @@
   <script src="/js/main.js"></script>
   <script>
     (async () => {
+      // Load Settings for Profile Image
+      try {
+        const s = await api('/api/settings');
+        if (s.profile_image) {
+          document.getElementById('hero-portrait').innerHTML = `<img src="${escapeHTML(s.profile_image)}" alt="Abdulgefar">`;
+        }
+      } catch (e) { console.error(e); }
+
+      // Load Real Data for Command Center & Projects
       try {
         const projects = await api('/api/projects?featured=1');
-        document.getElementById('featured-projects').innerHTML = projects.length ? projects.map(p => `
-          <a href="/project.html?slug=${encodeURIComponent(p.slug)}" class="premium-project-card">
-            <div class="card-top">
-              <span class="project-badge">${p.status}</span>
-            </div>
-            <h3>${escapeHTML(p.name)}</h3>
-            <p>${escapeHTML(p.tagline || '')}</p>
-            <div class="card-bottom">
-              <span>Progress: ${p.progress}%</span>
-              <span class="arrow">→</span>
-            </div>
-          </a>`).join('') : '<p class="muted">Projects coming soon.</p>';
-      } catch (e) { document.getElementById('featured-projects').innerHTML = '<p class="muted">Error loading projects.</p>'; }
+        
+        // Update Command Center Real Stats
+        document.getElementById('stat-projects').textContent = projects.length || '3';
 
-      try {
-        const skills = await api('/api/skills');
-        document.getElementById('skills-preview').innerHTML = skills.slice(0, 6).map(s => `
-          <div class="premium-skill-card">
-            <h3>${escapeHTML(s.name)}</h3>
-            <div class="muted" style="font-size:0.85rem; margin-bottom:12px;">${escapeHTML(s.category)}</div>
-            <div class="skill-bar"><span style="width:${(s.level/5)*100}%"></span></div>
-          </div>`).join('') || '<p class="muted">Skills coming soon.</p>';
-      } catch (e) { document.getElementById('skills-preview').innerHTML = '<p class="muted">Error loading skills.</p>'; }
+        // Render Project Cards
+        document.getElementById('featured-projects').innerHTML = projects.map((p, i) => {
+          // Determine icon and mockup based on project
+          const isMed = p.name.toLowerCase().includes('med');
+          const isFresh = p.name.toLowerCase().includes('fresh');
+          
+          return `
+          <div class="premium-project-card glass-panel" style="animation-delay: ${i * 0.1}s">
+            <div class="card-content">
+              <div class="project-icon">${isMed ? '🩺' : (isFresh ? '🎓' : '💻')}</div>
+              <div class="project-info">
+                ${p.featured ? '<span class="project-badge">Featured</span>' : ''}
+                <h3>${escapeHTML(p.name)}</h3>
+                <p class="muted">${escapeHTML(p.tagline || '')}</p>
+                <div class="project-tags">
+                  <span class="tag">${escapeHTML(p.status)}</span>
+                  <span class="tag">App</span>
+                </div>
+                <div class="project-actions">
+                  <a href="${p.live_url || '#'}" target="_blank" class="btn btn-sm btn-primary ${!p.live_url ? 'disabled' : ''}">Open App ↗</a>
+                  <a href="/project.html?slug=${encodeURIComponent(p.slug)}" class="btn btn-sm btn-glass">Details</a>
+                </div>
+              </div>
+            </div>
+            <!-- CSS Phone Mockup -->
+            <div class="phone-mockup">
+              <div class="phone-screen">
+                 <div class="phone-ui">
+                   <div class="phone-logo">${p.name.substring(0, 2).toUpperCase()}</div>
+                   <div class="phone-text">${escapeHTML(p.name)}</div>
+                 </div>
+              </div>
+            </div>
+          </div>
+          `;
+        }).join('');
+      } catch (e) {
+        document.getElementById('featured-projects').innerHTML = '<p class="muted">Error loading projects.</p>';
+      }
     })();
   </script>
 </body>
