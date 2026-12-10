@@ -1,75 +1,53 @@
-const { createClient } = require('@tursodatabase/serverless/compat');
+const { DatabaseSync } = require('node:sqlite');
+const path = require('path');
+const fs = require('fs');
 const bcrypt = require('bcryptjs');
 
-const db = createClient({
-  url: process.env.TURSO_DATABASE_URL || 'file:local.db',
-  authToken: process.env.TURSO_AUTH_TOKEN,
-});
+const dataDir = path.join(__dirname, 'data');
+if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+const db = new DatabaseSync(path.join(dataDir, 'abduukeenyaa.db'));
+db.exec('PRAGMA journal_mode = WAL');
+db.exec('PRAGMA foreign_keys = ON');
 
-async function initDB() {
-  const schema = `
-    CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, email TEXT, password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'admin', created_at TEXT NOT NULL DEFAULT (datetime('now')));
-    CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
-    CREATE TABLE IF NOT EXISTS projects (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, tagline TEXT, intro TEXT, purpose TEXT, problem TEXT, features TEXT, technologies TEXT, status TEXT NOT NULL DEFAULT 'Planning', progress INTEGER NOT NULL DEFAULT 0, logo_url TEXT, cover_url TEXT, live_url TEXT, github_url TEXT, telegram_url TEXT, featured INTEGER NOT NULL DEFAULT 0, sort_order INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')));
-    CREATE TABLE IF NOT EXISTS project_media (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE, type TEXT NOT NULL, url TEXT NOT NULL, caption TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE IF NOT EXISTS categories (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS tags (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL, excerpt TEXT, content TEXT, cover_url TEXT, category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL, status TEXT NOT NULL DEFAULT 'draft', published_at TEXT, views INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')));
-    CREATE TABLE IF NOT EXISTS post_tags (post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE, tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE, PRIMARY KEY (post_id, tag_id));
-    CREATE TABLE IF NOT EXISTS skills (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, category TEXT NOT NULL, level INTEGER NOT NULL DEFAULT 1, sort_order INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE IF NOT EXISTS timeline (id INTEGER PRIMARY KEY AUTOINCREMENT, year TEXT NOT NULL, title TEXT NOT NULL, description TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE IF NOT EXISTS education (id INTEGER PRIMARY KEY AUTOINCREMENT, institution TEXT NOT NULL, program TEXT, level TEXT, description TEXT, start_year TEXT, end_year TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE IF NOT EXISTS achievements (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, description TEXT, achieved_on TEXT, image_url TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE IF NOT EXISTS media (id INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT NOT NULL, type TEXT NOT NULL, name TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
-    CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, subject TEXT, message TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'contact', status TEXT NOT NULL DEFAULT 'unread', created_at TEXT NOT NULL DEFAULT (datetime('now')));
-    CREATE TABLE IF NOT EXISTS page_views (id INTEGER PRIMARY KEY AUTOINCREMENT, path TEXT NOT NULL, ip_hash TEXT, user_agent TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
-    CREATE TABLE IF NOT EXISTS activity_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, action TEXT NOT NULL, meta TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
-  `;
-  
-  const statements = schema.split(';').filter(s => s.trim() !== '');
-  for (const stmt of statements) {
-    await db.execute(stmt);
-  }
+db.exec(`
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, email TEXT, password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'admin', created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS projects (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, tagline TEXT, intro TEXT, purpose TEXT, problem TEXT, features TEXT, technologies TEXT, status TEXT NOT NULL DEFAULT 'Planning', progress INTEGER NOT NULL DEFAULT 0, logo_url TEXT, cover_url TEXT, live_url TEXT, github_url TEXT, telegram_url TEXT, featured INTEGER NOT NULL DEFAULT 0, sort_order INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS project_media (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE, type TEXT NOT NULL, url TEXT NOT NULL, caption TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS categories (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS tags (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL, excerpt TEXT, content TEXT, cover_url TEXT, category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL, status TEXT NOT NULL DEFAULT 'draft', published_at TEXT, views INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS post_tags (post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE, tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE, PRIMARY KEY (post_id, tag_id));
+CREATE TABLE IF NOT EXISTS skills (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, category TEXT NOT NULL, level INTEGER NOT NULL DEFAULT 1, sort_order INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS timeline (id INTEGER PRIMARY KEY AUTOINCREMENT, year TEXT NOT NULL, title TEXT NOT NULL, description TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS education (id INTEGER PRIMARY KEY AUTOINCREMENT, institution TEXT NOT NULL, program TEXT, level TEXT, description TEXT, start_year TEXT, end_year TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS achievements (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, description TEXT, achieved_on TEXT, image_url TEXT, sort_order INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS media (id INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT NOT NULL, type TEXT NOT NULL, name TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, subject TEXT, message TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'contact', status TEXT NOT NULL DEFAULT 'unread', created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS page_views (id INTEGER PRIMARY KEY AUTOINCREMENT, path TEXT NOT NULL, ip_hash TEXT, user_agent TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS activity_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, action TEXT NOT NULL, meta TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+`);
 
-  const admin = await db.execute('SELECT COUNT(*) AS n FROM users');
-  if (admin.rows[0].n === 0) {
-    const username = process.env.ADMIN_USERNAME || 'admin';
-    const email = process.env.ADMIN_EMAIL || 'abdulgefar47@gmail.com';
-    const password = process.env.ADMIN_PASSWORD || 'ChangeMe-2025!';
-    const hash = bcrypt.hashSync(password, 12);
-    await db.execute({ sql: 'INSERT INTO users (username,email,password_hash,role) VALUES (?,?,?,?)', args: [username, email, hash, 'admin'] });
-  }
-
-  const defaults = {
-    site_name: 'AbduuKeenyaa', tagline: 'Building Ideas. Exploring Technology. Creating Digital Solutions.',
-    founder_name: 'Abdulgefar Mohammedhussein', hero_welcome: 'Welcome to my personal digital space.',
-    hero_intro: 'I am Abdulgefar, an Ethiopian student, technology enthusiast, and independent digital project developer passionate about software engineering, education, healthcare, and innovation.',
-    about_bio: 'I am Abdulgefar Mohammedhussein, a third-year Pharmacy student at Haramaya University, College of Health and Medical Sciences. I am deeply interested in software engineering, computer science, web and mobile application development, cybersecurity, artificial intelligence, educational technology, and digital innovation.',
-    email: 'abdulgefar47@gmail.com', phone: '+251953341632', telegram: 'https://t.me/Abduukeenyaa', location: 'Ethiopia',
-    footer_text: 'AbduuKeenyaa — Personal brand of Abdulgefar Mohammedhussein.', seo_title: 'AbduuKeenyaa — Abdulgefar Mohammedhussein',
-    seo_description: 'Personal digital home of Abdulgefar Mohammedhussein — software, education, healthcare, and innovation.',
-    logo_url: '/assets/logo.svg', favicon_url: '/assets/favicon.svg', profile_image: '', profile_image_fit: 'cover', profile_image_position: 'center 25%'
-  };
-  for (const [k, v] of Object.entries(defaults)) {
-    await db.execute({ sql: 'INSERT OR IGNORE INTO settings (key,value) VALUES (?,?)', args: [k, v] });
-  }
-
-  const proj = await db.execute('SELECT COUNT(*) AS n FROM projects');
-  if (proj.rows[0].n === 0) {
-    const insertProj = async (args) => await db.execute({ sql: 'INSERT INTO projects (slug,name,tagline,intro,purpose,problem,features,technologies,status,progress,live_url,telegram_url,featured,sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)', args });
-    await insertProj(['abdultech','AbdulTech','Educational technology initiative for health sciences.','AbdulTech is my educational technology initiative focused on health sciences education.','To make organized, high-quality health science learning resources accessible to students.','Health science students often have fragmented study materials.','Organized educational resources; study material discovery.','Web technologies','Active',85,'https://abdultech-45a22.web.app/','https://t.me/Abduukeenyaa',1,1]);
-    await insertProj(['freshprep','FreshPrep','Digital learning platform for university freshmen.','FreshPrep is a digital learning platform designed to help university freshmen prepare for their academic studies.','Help new university students prepare confidently.','Freshmen often arrive unprepared.','Organized study materials; exam preparation.','','Under Development',40,null,null,1,2]);
-    await insertProj(['medquiz','MedQuiz','Exam preparation platform for health science students.','MedQuiz organizes examination questions by department, year, semester, course, and chapter.','Structure exam preparation content.','Exam prep content is scattered.','Exam practice.','','Planning',15,null,null,1,3]);
-    await insertProj(['health-code','Health Code','Connecting healthcare knowledge, pharmacy education, and technology.','Health Code connects healthcare knowledge and technology.','Bridge clinical knowledge with digital tools.','Healthcare and software rarely talk.','Educational content.','','Planning',10,null,null,0,4]);
-    await insertProj(['ghost-code','Ghost Code','Programming and digital innovation initiatives.','Ghost Code represents my interest in software development.','Build and document programming projects.','A personal engineering lab.','Programming experiments.','','Planning',5,null,null,0,5]);
-  }
-
-  const cat = await db.execute('SELECT COUNT(*) AS n FROM categories');
-  if (cat.rows[0].n === 0) {
-    const insertCat = async (s, n) => await db.execute({ sql: 'INSERT INTO categories (slug,name) VALUES (?,?)', args: [s, n] });
-    await insertCat('technology','Technology'); await insertCat('programming','Programming'); await insertCat('cybersecurity','Cybersecurity');
-    await insertCat('pharmacy','Pharmacy & Health'); await insertCat('education','Education'); await insertCat('ai','Artificial Intelligence'); await insertCat('reflections','Personal Reflections');
-  }
+const adminCount = db.prepare('SELECT COUNT(*) AS n FROM users').get().n;
+if (adminCount === 0) {
+  db.prepare('INSERT INTO users (username,email,password_hash,role) VALUES (?,?,?,?)')
+    .run(process.env.ADMIN_USERNAME || 'admin', process.env.ADMIN_EMAIL || 'abdulgefar47@gmail.com', bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'ChangeMe-2025!', 12), 'admin');
 }
-initDB().catch(console.error);
+
+const defaults = {
+  site_name: 'AbduuKeenyaa', tagline: 'Building Ideas. Exploring Technology.', founder_name: 'Abdulgefar Mohammedhussein',
+  hero_welcome: 'Welcome to my personal digital space.', hero_intro: 'I am Abdulgefar, an Ethiopian student and independent digital project developer.',
+  about_bio: 'I am a Pharmacy student combining healthcare and technology.', email: 'abdulgefar47@gmail.com', phone: '+251953341632',
+  telegram: 'https://t.me/Abduukeenyaa', location: 'Ethiopia', footer_text: 'AbduuKeenyaa', seo_title: 'AbduuKeenyaa',
+  seo_description: 'Personal digital home of Abdulgefar.', logo_url: '/assets/logo.svg', favicon_url: '/assets/favicon.svg',
+  profile_image: '', profile_image_fit: 'cover', profile_image_position: 'center 25%'
+};
+const insertSetting = db.prepare('INSERT OR IGNORE INTO settings (key,value) VALUES (?,?)');
+for (const [k, v] of Object.entries(defaults)) insertSetting.run(k, v);
+
+if (db.prepare('SELECT COUNT(*) AS n FROM projects').get().n === 0) {
+  const ins = db.prepare(`INSERT INTO projects (slug,name,tagline,intro,status,progress,live_url,featured,sort_order) VALUES (?,?,?,?,?,?,?,?,?)`);
+  ins.run('abdultech','AbdulTech','EdTech for health sciences.','AbdulTech is my educational technology initiative.','Active',85,'https://abdultech-45a22.web.app/',1,1);
+  ins.run('freshprep','FreshPrep','Platform for freshmen.','FreshPrep helps university freshmen.','Under Development',40,null,1,2);
+}
 module.exports = db;
