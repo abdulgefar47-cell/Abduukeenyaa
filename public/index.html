@@ -8,21 +8,31 @@
 </head>
 <body>
   <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <div class="tagline" id="tagline">Building Ideas. Exploring Technology. Creating Digital Solutions.</div>
-          <h1 id="site-name">AbduuKeenyaa</h1>
-          <p class="muted" id="welcome">Welcome to my personal digital space.</p>
-          <p id="intro" style="margin-top:12px">I am Abdulgefar, an Ethiopian student, technology enthusiast, and independent digital project developer passionate about software engineering, education, healthcare, and innovation.</p>
-          <div class="hero-actions">
-            <a href="/projects.html" class="btn btn-primary">Explore My Projects</a>
-            <a href="/about.html" class="btn btn-ghost">About Me</a>
-            <a href="/contact.html" class="btn btn-ghost">Contact Me</a>
+    <section class="hero universe-hero">
+      <canvas id="particle-canvas"></canvas>
+      <div class="container hero-inner" style="position: relative; z-index: 2;">
+        <div class="hero-text text-center" style="text-align: center; margin: 0 auto;">
+          <div class="tagline" style="animation-delay: 0.2s; color: #22d3ee; font-weight: 600; letter-spacing: 2px;">BEYOND ORDINARY IDEAS</div>
+          <h1 id="site-name" class="glowing-title">AbduuKeenyaa</h1>
+          <p class="muted" style="font-size: 1.2rem; margin-bottom: 10px;">One mind. Multiple worlds. Endless possibilities.</p>
+          
+          <div class="universe-portals">
+            <a href="/projects.html" class="portal-card">
+              <div class="portal-icon">💻</div>
+              <h3>Technology</h3>
+              <p>Software & Innovation</p>
+            </a>
+            <a href="/about.html" class="portal-card">
+              <div class="portal-icon">🩺</div>
+              <h3>Healthcare</h3>
+              <p>Pharmacy & Health Tech</p>
+            </a>
+            <a href="/journey.html" class="portal-card">
+              <div class="portal-icon">🎓</div>
+              <h3>Education</h3>
+              <p>EdTech & Learning</p>
+            </a>
           </div>
-        </div>
-        <div class="hero-photo" id="hero-photo">
-          <div class="placeholder">AM</div>
         </div>
       </div>
     </section>
@@ -68,17 +78,7 @@
     (async () => {
       try {
         const s = await api('/api/settings');
-        if(s.tagline) document.getElementById('tagline').textContent = s.tagline;
         if(s.site_name) document.getElementById('site-name').textContent = s.site_name;
-        if(s.hero_welcome) document.getElementById('welcome').textContent = s.hero_welcome;
-        if(s.hero_intro) document.getElementById('intro').textContent = s.hero_intro;
-
-        const heroPhoto = document.getElementById('hero-photo');
-        if (s.profile_image && s.profile_image.trim() !== '') {
-          const fit = s.profile_image_fit || 'cover';
-          const pos = s.profile_image_position || 'center 25%';
-          heroPhoto.innerHTML = `<img src="${escapeHTML(s.profile_image)}" alt="Abdulgefar" style="object-fit:${fit};object-position:${pos}"/>`;
-        }
       } catch (e) { console.error('Settings failed', e); }
 
       try {
@@ -116,6 +116,65 @@
           </a>`).join('') : '<p class="muted">No articles yet.</p>';
       } catch (e) { document.getElementById('latest-posts').innerHTML = '<p class="muted">Could not load articles.</p>'; }
     })();
+
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = canvas.parentElement.offsetHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.radius = Math.random() * 2 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.6)';
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 70; i++) particles.push(new Particle());
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = 'rgba(34, 211, 238, ' + (1 - dist/120) + ')';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
   </script>
 </body>
 </html>
