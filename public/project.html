@@ -39,6 +39,15 @@
         ${p.github_url ? `<a href="${escapeHTML(p.github_url)}" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>` : ''}
         ${p.telegram_url ? `<a href="${escapeHTML(p.telegram_url)}" target="_blank" rel="noopener" class="btn btn-ghost">Telegram</a>` : ''}
       </div>
+      
+      ${p.video_url ? `
+        <div class="mt-6" style="margin-top: 32px;">
+          <h3>Project Demo Video</h3>
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--border-glass); margin-top: 16px;">
+            <iframe src="${p.video_url}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      ` : ''}
       <div class="progress mt-2" style="max-width:400px"><span style="width:${p.progress}%"></span></div>
 
       ${p.cover_url ? `<img src="${escapeHTML(p.cover_url)}" alt="" style="border-radius:14px;margin:32px 0;width:100%;max-width:900px"/>` : ''}

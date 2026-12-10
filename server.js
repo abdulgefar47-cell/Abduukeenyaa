@@ -115,12 +115,12 @@ app.post('/api/admin/projects', async (req, res) => {
   const b = req.body || {}; let slug = slugify(b.name);
   let n = 1; const base = slug;
   while ((await db.execute({ sql: 'SELECT 1 FROM projects WHERE slug=?', args: [slug] })).rows[0]) slug = `${base}-${n++}`;
-  await db.execute({ sql: `INSERT INTO projects (slug,name,tagline,intro,purpose,status,progress,live_url,featured) VALUES (?,?,?,?,?,?,?,?,?)`, args: [slug, b.name, b.tagline||'', b.intro||'', b.purpose||'', b.status||'Planning', +b.progress||0, b.live_url||'', b.featured?1:0] });
+  await db.execute({ sql: `INSERT INTO projects (slug,name,tagline,intro,purpose,status,progress,live_url,featured,video_url) VALUES (?,?,?,?,?,?,?,?,?)`, args: [slug, b.name, b.tagline||'', b.intro||'', b.purpose||'', b.status||'Planning', +b.progress||0, b.live_url||'', b.featured?1:0] });
   res.json({ ok: true });
 });
 app.put('/api/admin/projects/:id', async (req, res) => {
   const b = req.body || {};
-  await db.execute({ sql: `UPDATE projects SET name=?,tagline=?,intro=?,purpose=?,status=?,progress=?,live_url=?,featured=? WHERE id=?`, args: [b.name, b.tagline, b.intro, b.purpose, b.status, +b.progress||0, b.live_url, b.featured?1:0, +req.params.id] });
+  await db.execute({ sql: `UPDATE projects SET name=?,tagline=?,intro=?,purpose=?,status=?,progress=?,live_url=?,featured=?,video_url=? WHERE id=?`, args: [b.name, b.tagline, b.intro, b.purpose, b.status, +b.progress||0, b.live_url, b.featured?1:0, +req.params.id] });
   res.json({ ok: true });
 });
 app.delete('/api/admin/projects/:id', async (req, res) => { await db.execute({ sql: 'DELETE FROM projects WHERE id=?', args: [+req.params.id] }); res.json({ ok: true }); });

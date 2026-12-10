@@ -84,6 +84,7 @@ async function renderProjects() {
         <div><label>Progress % (0–100)</label><input name="progress" type="number" min="0" max="100" value="0"/></div>
         <div><label>Intro</label><textarea name="intro"></textarea></div>
         <div><label>Live URL</label><input name="live_url"/></div>
+        <div><label>Video URL (YouTube Embed Link)</label><input name="video_url" placeholder="https://www.youtube.com/embed/..." /></div>
         <div><label>Featured</label><select name="featured"><option value="0">No</option><option value="1">Yes</option></select></div>
         <div id="msg"></div>
         <button class="btn btn-primary" type="submit">Create</button>
