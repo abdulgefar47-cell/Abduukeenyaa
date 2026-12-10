@@ -226,3 +226,58 @@ footer.site-footer { border-top: 1px solid var(--border-glass); padding: 40px 0;
   }
   .portrait-frame { max-width: 280px; }
 }
+
+/* --- ULTIMATE MOBILE HERO FIX --- */
+@media (max-width: 900px) {
+  .hero { padding-top: 110px; } /* Prevents title from hiding under header */
+  
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-left {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: 2.8rem; /* Bring back the big title */
+  }
+
+  /* Make the image larger */
+  .hero-right {
+    display: flex;
+    flex-direction: column; /* Stacks image and box vertically */
+    align-items: center;
+    width: 100%;
+  }
+
+  .portrait-frame {
+    width: 100%;
+    max-width: 320px; 
+    aspect-ratio: 1/1.1;
+  }
+
+  /* Shrink the text box */
+  .command-center {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 20px; 
+    width: 100%;
+    max-width: 260px; /* Much smaller width */
+    padding: 16px 20px; /* Tighter padding */
+  }
+
+  /* Make text inside the box smaller */
+  .cc-title { font-size: 0.95rem; margin-bottom: 8px; }
+  .cc-list li { font-size: 0.8rem; gap: 8px; }
+  .cc-list li span:first-child { font-size: 0.9rem; }
+  
+  .pill-group {
+    justify-content: center;
+  }
+}
